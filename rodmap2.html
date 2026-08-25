@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة المنهج — أكاديمية ReTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0c1524;
+    --navy-900:#101d31;
+    --navy-800:#152540;
+    --grid-line: rgba(148,178,214,0.07);
+    --card:#eef2f8;
+    --card-soft:#f7f9fc;
+    --ink:#0f1b2d;
+    --ink-soft:#4a5975;
+    --paper-line: rgba(15,27,45,0.10);
+
+    --m1:#e8a33d; --m1-soft:#3a2f1c;
+    --m2:#2fb3a3; --m2-soft:#123330;
+    --m3:#8a7bf0; --m3-soft:#241f45;
+    --m4:#ea6a55; --m4-soft:#3a1f1c;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/42px 42px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/42px 42px,
+      radial-gradient(ellipse 900px 500px at 80% -5%, rgba(138,123,240,0.10), transparent),
+      radial-gradient(ellipse 900px 500px at 10% 10%, rgba(47,179,163,0.08), transparent),
+      var(--navy-950);
+    color:var(--card);
+    font-family:'Tajawal', sans-serif;
+    padding: 0 0 80px;
+  }
+
+  .wrap{max-width:760px; margin:0 auto; padding: 0 20px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding: 56px 20px 40px;
+    text-align:center;
+    position:relative;
+  }
+  .brand-row{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-bottom:28px;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px;
+    background: conic-gradient(from 220deg, var(--m1), var(--m2), var(--m3), var(--m4), var(--m1));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset;
+  }
+  .brand-mark svg{width:16px; height:16px;}
+  .brand-name{
+    font-family:'Cairo', sans-serif; font-weight:800; font-size:15px;
+    letter-spacing:0.5px; color:#c9d6ec;
+  }
+  .brand-name b{color:#fff;}
+
+  .grade-pill{
+    display:inline-block; padding:6px 18px; border-radius:999px;
+    background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+    font-size:13px; font-weight:700; color:#b7c6e0; margin-bottom:18px;
+  }
+
+  h1.title{
+    font-family:'Cairo', sans-serif; font-weight:900; font-size:clamp(34px,7vw,54px);
+    line-height:1.15; color:#fff; margin-bottom:12px;
+  }
+  h1.title span{
+    background: linear-gradient(90deg, var(--m1), var(--m2) 35%, var(--m3) 65%, var(--m4));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .subtitle{
+    font-size:16px; color:#9fb0cc; max-width:480px; margin:0 auto 34px;
+    line-height:1.8;
+  }
+
+  .stat-row{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+  }
+  .stat{
+    background: var(--navy-800); border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; padding:14px 20px; min-width:92px;
+  }
+  .stat b{
+    display:block; font-family:'Cairo',sans-serif; font-weight:900; font-size:24px; color:#fff;
+  }
+  .stat span{font-size:12px; color:#8fa0bf;}
+
+  /* ===== LEGEND ===== */
+  .legend{
+    display:flex; justify-content:center; gap:22px; flex-wrap:wrap;
+    padding: 30px 20px 10px; font-size:13px; color:#9fb0cc;
+  }
+  .legend-item{display:flex; align-items:center; gap:8px;}
+  .legend-dot{width:13px; height:13px; border-radius:50%; background:#cfd9ec; flex-shrink:0;}
+  .legend-diamond{width:13px; height:13px; background:#cfd9ec; transform:rotate(45deg); border-radius:3px; flex-shrink:0;}
+  .legend-square{width:12px; height:12px; background:#cfd9ec; border-radius:3px; flex-shrink:0;}
+
+  /* ===== TIMELINE ===== */
+  .line-wrap{position:relative; padding: 30px 0 10px;}
+
+  .month-block{position:relative; padding-bottom: 6px;}
+
+  .rail{
+    position:absolute; top:0; bottom:0; right: 27px;
+    width:4px; border-radius:4px;
+  }
+
+  .station-head{
+    position:relative; display:flex; align-items:center; gap:16px;
+    padding: 0 0 22px;
+  }
+  .station-badge{
+    width:56px; height:56px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cairo',sans-serif; font-weight:900; font-size:20px; color:#08101d;
+    position:relative; z-index:2;
+    box-shadow: 0 0 0 6px var(--navy-950);
+  }
+  .station-info{padding-top:2px;}
+  .station-info .m-label{
+    font-size:12px; font-weight:700; color:#8fa0bf; margin-bottom:2px;
+  }
+  .station-info h2{
+    font-family:'Cairo',sans-serif; font-size:20px; font-weight:800; color:#fff;
+  }
+  .station-info p{font-size:13px; color:#9fb0cc; margin-top:2px;}
+
+  .stops{padding-right: 55px; display:flex; flex-direction:column; gap:12px; padding-bottom: 34px;}
+
+  .stop{
+    position:relative; background:var(--card); border-radius:14px;
+    padding:14px 18px; color:var(--ink);
+    display:flex; align-items:flex-start; gap:12px;
+  }
+  .stop::before{
+    content:''; position:absolute; right:-38px; top:22px;
+    width:12px; height:12px; border-radius:50%;
+    background: var(--navy-950); border:3px solid #cfd9ec; z-index:2;
+  }
+  .stop.exam::before{ border-radius:3px; transform:rotate(45deg); width:11px; height:11px; }
+  .stop.review::before{ border-radius:3px; width:11px; height:11px; }
+
+  .stop .num{
+    font-family:'Cairo',sans-serif; font-weight:900; font-size:14px;
+    color:#fff; background:var(--ink); width:26px; height:26px; border-radius:8px;
+    flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  }
+  .stop .txt{flex:1;}
+  .stop .txt b{display:block; font-size:14.5px; font-weight:700; line-height:1.55;}
+  .stop .tag{
+    display:inline-block; margin-top:5px; font-size:11px; font-weight:700;
+    padding:2px 9px; border-radius:999px; color:#fff;
+  }
+  .stop.exam{background: var(--card-soft); border:1.5px dashed var(--paper-line);}
+  .stop.exam .num{background:#c0392b;}
+  .stop.final{background:#fff; border:2px solid var(--ink);}
+
+  /* month color assignment */
+  .month-block[data-m="1"] .rail, .month-block[data-m="1"] .station-badge{background:var(--m1); color:#2c2007;}
+  .month-block[data-m="1"] .stop .tag{background:var(--m1); color:#2c2007;}
+  .month-block[data-m="2"] .rail, .month-block[data-m="2"] .station-badge{background:var(--m2);}
+  .month-block[data-m="2"] .stop .tag{background:var(--m2); color:#06231e;}
+  .month-block[data-m="3"] .rail, .month-block[data-m="3"] .station-badge{background:var(--m3);}
+  .month-block[data-m="3"] .stop .tag{background:var(--m3); color:#17123a;}
+  .month-block[data-m="4"] .rail, .month-block[data-m="4"] .station-badge{background:var(--m4);}
+  .month-block[data-m="4"] .stop .tag{background:var(--m4); color:#340f09;}
+
+  .terminus{
+    display:flex; align-items:center; gap:16px; padding-top: 6px;
+  }
+  .terminus .station-badge{background:#fff; color:var(--ink); box-shadow:0 0 0 6px var(--navy-950), 0 0 0 8px rgba(255,255,255,0.5);}
+  .terminus h2{font-family:'Cairo',sans-serif; font-size:19px; font-weight:900; color:#fff;}
+  .terminus p{font-size:13px; color:#9fb0cc;}
+
+  /* ===== FOOTER NOTE ===== */
+  .note{
+    margin-top:46px; background:var(--navy-800); border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px; padding:26px 24px;
+  }
+  .note h3{font-family:'Cairo',sans-serif; font-size:16px; font-weight:800; color:#fff; margin-bottom:10px;}
+  .flow{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+  .flow span{
+    font-size:12.5px; font-weight:700; background:rgba(255,255,255,0.07);
+    padding:6px 12px; border-radius:999px; color:#dbe4f3;
+  }
+  .flow i{color:#5d6f92; font-size:13px;}
+  .note p{font-size:13.5px; color:#9fb0cc; line-height:1.9;}
+
+  @media (max-width:480px){
+    .rail{right:22px;}
+    .station-badge{width:48px; height:48px; font-size:17px;}
+    .stops{padding-right:47px;}
+    .stop::before{right:-31px;}
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .month-block, .stat, .note{
+      animation: rise 0.6s ease both;
+    }
+    @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="brand-row">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16" stroke="#0c1524" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-name">أكاديمية <b>ReTech</b></div>
+    </div>
+
+    <div class="grade-pill">الصف الثاني الثانوي — الترم الأول</div>
+
+    <h1 class="title">خريطة <span>المنهج الدراسي</span></h1>
+    <p class="subtitle">مادة الحاسب الآلي وتكنولوجيا المعلومات — رحلتك عبر 4 شهور، من تكنولوجيا المعلومات والذكاء الاصطناعي وحتى تصميم الويب والوسائط.</p>
+
+    <div class="stat-row">
+      <div class="stat"><b>4</b><span>شهور</span></div>
+      <div class="stat"><b>4</b><span>فصول</span></div>
+      <div class="stat"><b>14</b><span>درس</span></div>
+      <div class="stat"><b>32</b><span>محاضرة</span></div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot"></span> محاضرة / درس جديد</div>
+    <div class="legend-item"><span class="legend-square"></span> تطبيق أو مراجعة</div>
+    <div class="legend-item"><span class="legend-diamond"></span> امتحان</div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="line-wrap">
+
+    <!-- MONTH 1 -->
+    <div class="month-block" data-m="1">
+      <div class="rail" style="top:0; height:100%;"></div>
+      <div class="station-head">
+        <div class="station-badge">1</div>
+        <div class="station-info">
+          <div class="m-label">الشهر الأول · 8 محاضرات</div>
+          <h2>تكنولوجيا المعلومات والذكاء الاصطناعي</h2>
+          <p>الفصل الأول كاملًا</p>
+        </div>
+      </div>
+      <div class="stops">
+        <div class="stop"><div class="num">1</div><div class="txt"><b>1-1 تطور تكنولوجيا المعلومات</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">2</div><div class="txt"><b>تكملة 1-1 + تطبيقات وأسئلة</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">3</div><div class="txt"><b>1-2 كيف يعمل الذكاء الاصطناعي</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">4</div><div class="txt"><b>تكملة 1-2 + أسئلة</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">5</div><div class="txt"><b>1-3 الذكاء الاصطناعي في الحياة اليومية والصناعة</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">6</div><div class="txt"><b>تكملة 1-3</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">7</div><div class="txt"><b>1-4 أخلاقيات الذكاء الاصطناعي</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop exam"><div class="num">8</div><div class="txt"><b>مراجعة شاملة + امتحان الفصل الأول</b><span class="tag">امتحان</span></div></div>
+      </div>
+    </div>
+
+    <!-- MONTH 2 -->
+    <div class="month-block" data-m="2">
+      <div class="rail" style="top:0; height:100%;"></div>
+      <div class="station-head">
+        <div class="station-badge">2</div>
+        <div class="station-info">
+          <div class="m-label">الشهر الثاني · 8 محاضرات</div>
+          <h2>الأمن السيبراني</h2>
+          <p>الفصل الثاني كاملًا</p>
+        </div>
+      </div>
+      <div class="stops">
+        <div class="stop"><div class="num">9</div><div class="txt"><b>2-1 التشفير والمصادقة</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">10</div><div class="txt"><b>تطبيق وأسئلة على 2-1</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">11</div><div class="txt"><b>2-2 أمن الشبكات</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">12</div><div class="txt"><b>تطبيق وأسئلة على 2-2</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">13</div><div class="txt"><b>2-3 الاستجابة للحوادث وإدارة المخاطر</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">14</div><div class="txt"><b>تطبيق وأسئلة على 2-3</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop review"><div class="num">15</div><div class="txt"><b>مراجعة شاملة للفصل الثاني</b><span class="tag">مراجعة</span></div></div>
+        <div class="stop exam"><div class="num">16</div><div class="txt"><b>امتحان الفصل الثاني</b><span class="tag">امتحان</span></div></div>
+      </div>
+    </div>
+
+    <!-- MONTH 3 -->
+    <div class="month-block" data-m="3">
+      <div class="rail" style="top:0; height:100%;"></div>
+      <div class="station-head">
+        <div class="station-badge">3</div>
+        <div class="station-info">
+          <div class="m-label">الشهر الثالث · 8 محاضرات</div>
+          <h2>تطبيقات الويب</h2>
+          <p>الفصل الثالث · وقت إضافي للتطبيق العملي</p>
+        </div>
+      </div>
+      <div class="stops">
+        <div class="stop"><div class="num">17</div><div class="txt"><b>3-1 البنية العامة لتطبيقات الويب (Client / Server)</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">18</div><div class="txt"><b>تطبيق: HTTP / HTTPS + أسئلة</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">19</div><div class="txt"><b>3-2 طرق الاتصال في تطبيقات الويب</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">20</div><div class="txt"><b>تطبيق وأسئلة على 3-2</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">21</div><div class="txt"><b>3-3 أساسيات الواجهة الأمامية (HTML / CSS / JavaScript)</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">22</div><div class="txt"><b>تطبيق عملي على HTML / CSS / JS</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop review"><div class="num">23</div><div class="txt"><b>مراجعة الفصل الثالث</b><span class="tag">مراجعة</span></div></div>
+        <div class="stop exam"><div class="num">24</div><div class="txt"><b>امتحان الفصل الثالث</b><span class="tag">امتحان</span></div></div>
+      </div>
+    </div>
+
+    <!-- MONTH 4 -->
+    <div class="month-block" data-m="4">
+      <div class="rail" style="top:0; height:calc(100% - 90px);"></div>
+      <div class="station-head">
+        <div class="station-badge">4</div>
+        <div class="station-info">
+          <div class="m-label">الشهر الرابع · 8 محاضرات</div>
+          <h2>تصميم الويب والوسائط</h2>
+          <p>الفصل الرابع + مراجعة شاملة للمنهج</p>
+        </div>
+      </div>
+      <div class="stops">
+        <div class="stop"><div class="num">25</div><div class="txt"><b>4-1 أنواع الوسائط وخصائصها</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">26</div><div class="txt"><b>تطبيق وأسئلة على 4-1</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">27</div><div class="txt"><b>4-2 تصميم المعلومات وتجربة المستخدم (UX)</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">28</div><div class="txt"><b>تطبيق وأسئلة على 4-2</b><span class="tag">تطبيق</span></div></div>
+        <div class="stop"><div class="num">29</div><div class="txt"><b>4-3 تقييم المواقع</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop"><div class="num">30</div><div class="txt"><b>4-4 التحسين التكراري + تطبيق</b><span class="tag">درس جديد</span></div></div>
+        <div class="stop review"><div class="num">31</div><div class="txt"><b>مراجعة شاملة لكل فصول المنهج</b><span class="tag">مراجعة عامة</span></div></div>
+        <div class="stop exam final"><div class="num">32</div><div class="txt"><b>امتحان نهائي محاكاة</b><span class="tag" style="background:var(--ink); color:#fff;">امتحان نهائي</span></div></div>
+      </div>
+
+      <div class="terminus">
+        <div class="station-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#0f1b2d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h2>نهاية رحلة الترم الأول</h2>
+          <p>جاهز للترم الثاني بمنهج مُتقن، مش محفوظ</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER NOTE -->
+  <div class="note">
+    <h3>فلسفة الخطة</h3>
+    <div class="flow">
+      <span>شرح</span><i>←</i><span>تطبيق</span><i>←</i><span>أسئلة</span><i>←</i><span>مراجعة</span><i>←</i><span>امتحان</span>
+    </div>
+    <p>
+      كل شهر دورة كاملة، مش مجرد شرح متتابع. الفصل الثالث (تطبيقات الويب) ياخد وقت شرح أطول لأنه بيدخل في HTML وCSS وJavaScript وHTTP/HTTPS، وده محتاج تطبيق عملي مش شرح نظري سريع. آخر أسبوعين من الشهر الرابع مخصصين للمراجعة الشاملة وحل الامتحانات بدل شرح جديد، استعدادًا للامتحان النهائي.
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
